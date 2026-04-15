@@ -1,0 +1,62 @@
+config_version = 1
+
+[sources]
+  [[sources.community]]
+  name = "qlty"
+  repository = "https://github.com/qltysh/plugins.git"
+  tag = "v0.1.156"
+
+[settings]
+  exclude_patterns = [
+    "**/vendor/**",
+    "**/testdata/**",
+  ]
+
+# Go meta-linter — uses existing .golangci.yml with 15+ linters
+# (asciicheck, copyloopvar, dogsled, durationcheck, errorlint, gosec,
+#  misspell, nakedret, nilerr, nolintlint, perfsprint, revive, testifylint,
+#  usestdlibvars, wastedassign)
+[[plugin]]
+name = "golangci-lint"
+enabled = true
+version = "1.59.1"
+config_files = [".golangci.yml"]
+
+# Secrets detection — always block
+[[plugin]]
+name = "trufflehog"
+enabled = true
+mode = "block"
+
+# Dependency vulnerability scanning (go.sum present)
+[[plugin]]
+name = "osv-scanner"
+enabled = true
+mode = "block"
+
+# Markdown linting
+[[plugin]]
+name = "markdownlint"
+enabled = true
+
+# YAML linting (workflows, goreleaser, codecov configs present)
+[[plugin]]
+name = "yamllint"
+enabled = true
+
+# GitHub Actions workflow linting (.github/workflows/ present)
+[[plugin]]
+name = "actionlint"
+enabled = true
+
+# Downgrade gosec findings to monitor — security scanner can be noisy on first run
+[[triage]]
+plugins = ["golangci-lint"]
+rules = ["gosec"]
+set.mode = "monitor"
+
+# Promote revive findings to block — team enforces code style via revive
+[[triage]]
+plugins = ["golangci-lint"]
+rules = ["revive"]
+set.mode = "block"
