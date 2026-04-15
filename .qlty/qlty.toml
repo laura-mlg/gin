@@ -1,0 +1,51 @@
+# This configuration was generated with the setup-qlty-toml skill.
+config_version = "0"
+
+exclude_patterns = [
+  "**/vendor/**",
+  "**/testdata/**",
+]
+
+[smells]
+mode = "comment"
+
+# Required — points to the built-in Qlty plugin registry.
+[[source]]
+name = "default"
+default = true
+
+[[plugin]]
+name = "golangci-lint"
+mode = "comment"
+version = "1.59.1"
+config_files = [".golangci.yml"]
+
+[[plugin]]
+name = "trufflehog"
+mode = "block"
+
+[[plugin]]
+name = "osv-scanner"
+mode = "block"
+
+[[plugin]]
+name = "markdownlint"
+mode = "comment"
+
+[[plugin]]
+name = "yamllint"
+mode = "comment"
+
+[[plugin]]
+name = "actionlint"
+mode = "comment"
+
+[[triage]]
+plugins = ["golangci-lint"]
+rules = ["gosec"]
+set.mode = "monitor"
+
+[[triage]]
+plugins = ["golangci-lint"]
+rules = ["revive"]
+set.mode = "block"
